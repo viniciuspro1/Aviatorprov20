@@ -88,7 +88,7 @@ export default function LearnPage() {
     {
       id: 3,
       title: 'criação de conta visa',
-      imageUrl: 'https://i.imgur.com/26aMDsW.jpeg',
+      imageUrl: 'https://i.imgur.com/WMK5bfF.jpeg',
       content: (
         <div className="flex flex-col items-center justify-center p-4 text-center">
           <p className="mb-4 text-muted-foreground">
