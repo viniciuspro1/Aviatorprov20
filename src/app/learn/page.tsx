@@ -70,8 +70,8 @@ export default function LearnPage() {
     },
     {
       id: 2,
-      title: 'BAIXAR O ROBO',
-      imageUrl: 'https://i.imgur.com/zKoXjrF.jpeg',
+      title: 'lista de fornecedores',
+      imageUrl: 'https://i.imgur.com/ru7kuB2.jpeg',
       content: (
         <div className="flex flex-col items-center justify-center p-4 text-center">
           <p className="mb-4 text-muted-foreground">
