@@ -87,7 +87,7 @@ export default function LearnPage() {
     },
     {
       id: 3,
-      title: 'Baixar Ebook',
+      title: 'criação de conta visa',
       imageUrl: 'https://i.imgur.com/26aMDsW.jpeg',
       content: (
         <div className="flex flex-col items-center justify-center p-4 text-center">
