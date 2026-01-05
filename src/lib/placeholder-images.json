@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "Exclusive Strategies",
+      "imageUrl": "https://images.unsplash.com/photo-1662905211578-cf7f811b6851?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8amV0JTIwY29ja3BpdHxlbnwwfHx8fDE3Njc2NDAyMDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "jet cockpit"
+    },
+    {
+      "id": "2",
+      "description": "Market Analysis",
+      "imageUrl": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkYXRhJTIwY2hhcnR8ZW58MHx8fHwxNzY3NTk5NTYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data chart"
+    },
+    {
+      "id": "3",
+      "description": "Advanced Techniques",
+      "imageUrl": "https://images.unsplash.com/photo-1731438434283-2542a6c2cb6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhdmlhdGlvbiUyMHBsYW5lfGVufDB8fHx8MTc2NzY0MDIwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aviation plane"
+    },
+    {
+      "id": "4",
+      "description": "Beginner's Guide",
+      "imageUrl": "https://images.unsplash.com/photo-1757800341497-6ac05faa2751?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaWxvdCUyMGdlYXJ8ZW58MHx8fHwxNzY3NjQwMjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pilot gear"
+    },
+    {
+      "id": "5",
+      "description": "Global Trends",
+      "imageUrl": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3Njc2MDA1MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "world map"
+    },
+    {
+      "id": "6",
+      "description": "Night Operations",
+      "imageUrl": "https://images.unsplash.com/photo-1761495069214-0d789d989427?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxydW53YXklMjBuaWdodHxlbnwwfHx8fDE3Njc2NDAyMDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "runway night"
+    }
+  ]
 }
