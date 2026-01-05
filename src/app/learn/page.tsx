@@ -7,11 +7,24 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Download } from "lucide-react";
 
 export default function LearnPage() {
   const modules = [
     { id: 1, title: "Módulo 1: Introdução", component: <VideoPlayer videoId="1151651434" /> },
-    { id: 2, title: "Módulo 2: Estratégias (Em Breve)", component: <div className="flex items-center justify-center h-full text-muted-foreground">Conteúdo indisponível</div> },
+    { id: 2, title: "BAIXAR O ROBO", component: (
+        <div className="flex flex-col items-center justify-center h-full p-4 text-center">
+          <p className="mb-4 text-muted-foreground">Clique no botão abaixo para baixar o aplicativo.</p>
+          <Button asChild>
+            <Link href="/download">
+              <Download className="mr-2 h-4 w-4" /> Baixar
+            </Link>
+          </Button>
+        </div>
+      ) 
+    },
     { id: 3, title: "Módulo 3: Análise (Em Breve)", component: <div className="flex items-center justify-center h-full text-muted-foreground">Conteúdo indisponível</div> },
   ];
 
