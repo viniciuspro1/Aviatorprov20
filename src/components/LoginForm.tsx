@@ -67,7 +67,7 @@ export function LoginForm() {
             name="email"
             render={({ field }) => (
                 <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>Aqui coloca admin</FormLabel>
                 <FormControl>
                     <Input placeholder="seu@email.com" {...field} type="email" />
                 </FormControl>
