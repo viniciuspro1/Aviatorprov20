@@ -75,12 +75,12 @@ export default function LearnPage() {
       content: (
         <div className="flex flex-col items-center justify-center p-4 text-center">
           <p className="mb-4 text-muted-foreground">
-            Clique no botão abaixo para baixar o aplicativo.
+            Clique no botão abaixo para baixar a lista de fornecedores.
           </p>
           <Button asChild>
-            <Link href="/download">
+            <a href="https://drive.google.com/file/d/1q_ohknkq9VQ4SbZrOoa3w5va9E36xFza/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
               <Download className="mr-2 h-4 w-4" /> Baixar
-            </Link>
+            </a>
           </Button>
         </div>
       ),
@@ -129,7 +129,7 @@ export default function LearnPage() {
   return (
     <div className="flex w-full flex-col items-center justify-center px-4 py-8">
       <header className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-primary">
+        <h1 className="text-3xl font-bold text-primary" style={{ color: 'green', fontSize: '1.75rem' }}>
           Aprenda a importar a partir dos fornecedores de forma segura em kwanza
         </h1>
       </header>
