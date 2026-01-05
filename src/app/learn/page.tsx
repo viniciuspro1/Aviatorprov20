@@ -42,13 +42,20 @@ function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-const videoList = [
+const vimeoVideoList = [
   { id: '1151706236', title: 'Vídeo 1' },
   { id: '1151706388', title: 'Vídeo 2' },
   { id: '1151707476', title: 'Vídeo 3' },
   { id: '1151707616', title: 'Vídeo 4' },
   { id: '1151707868', title: 'Vídeo 5' },
 ];
+
+const youtubeVideoList = [
+    { id: 'mwJicYSRPLc', title: 'Vídeo 1' },
+    { id: 'enEYe79mXSY', title: 'Vídeo 2' },
+    { id: 'RhOfJ8MXDPs', title: 'Vídeo 3' },
+    { id: 'Vq65reGB7g0', title: 'Vídeo 4' },
+]
 
 const modules = [
   {
@@ -57,7 +64,7 @@ const modules = [
     imageUrl: 'https://i.imgur.com/yKdC9Hj.jpeg',
     content: (
       <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
-        {videoList.map((video, index) => (
+        {vimeoVideoList.map((video, index) => (
           <div key={index}>
             <h3 className="text-lg font-semibold mb-2">{video.title}</h3>
             <VideoPlayer videoId={video.id} />
@@ -88,15 +95,13 @@ const modules = [
     title: 'criação de conta visa',
     imageUrl: 'https://i.imgur.com/WMK5bfF.jpeg',
     content: (
-      <div className="flex flex-col items-center justify-center p-4 text-center">
-        <p className="mb-4 text-muted-foreground">
-          Clique no botão abaixo para acessar o ebook.
-        </p>
-        <Button asChild>
-          <Link href="/pdf">
-            <FileText className="mr-2 h-4 w-4" /> Ver Ebook
-          </Link>
-        </Button>
+        <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
+        {youtubeVideoList.map((video, index) => (
+          <div key={index}>
+            <h3 className="text-lg font-semibold mb-2">{video.title}</h3>
+            <VideoPlayer videoId={video.id} provider="youtube" />
+          </div>
+        ))}
       </div>
     ),
   },
@@ -129,7 +134,7 @@ export default function LearnPage() {
     <div className="flex w-full flex-col items-center justify-center py-12">
       <header className="mb-8 text-center">
         <h1 className="text-3xl font-bold text-primary" style={{ color: 'hsl(var(--primary))', fontSize: '1.75rem' }}>
-          Aprenda a importar a partir dos fornecedores de forma segura em kwanza
+          aprenda a importar a partir dos fornecedores de forma segura em kwanza
         </h1>
       </header>
       <Carousel className="w-full max-w-xs sm:max-w-sm md:max-w-md">
