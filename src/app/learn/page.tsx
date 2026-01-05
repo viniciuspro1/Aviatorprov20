@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -44,12 +45,29 @@ function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
 
 
 export default function LearnPage() {
+  const videoList = [
+    { id: '1151706236', title: 'Vídeo 1' },
+    { id: '1151706388', title: 'Vídeo 2' },
+    { id: '1151707476', title: 'Vídeo 3' },
+    { id: '1151707616', title: 'Vídeo 4' },
+    { id: '1151707868', title: 'Vídeo 5' },
+  ];
+
   const modules = [
     {
       id: 1,
       title: 'Módulo 1: Introdução',
       imageUrl: 'https://i.imgur.com/LXp3ktd.jpeg',
-      content: <VideoPlayer videoId="1151651434" />,
+      content: (
+        <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
+          {videoList.map((video, index) => (
+            <div key={index}>
+              <h3 className="text-lg font-semibold mb-2">{video.title}</h3>
+              <VideoPlayer videoId={video.id} />
+            </div>
+          ))}
+        </div>
+      ),
     },
     {
       id: 2,
@@ -88,7 +106,7 @@ export default function LearnPage() {
     {
       id: 4,
       title: 'Módulo 4',
-      imageUrl: 'https://i.imgur.com/rbQGMi8.jpeg',
+      imageUrl: 'https://imgur.com/rbQGMi8.jpeg',
       content: (
         <div className="flex flex-col items-center justify-center p-4 text-center">
           <p className="mb-4 text-foreground">
