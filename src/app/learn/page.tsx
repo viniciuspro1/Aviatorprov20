@@ -11,7 +11,7 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Download, FileText, Star } from 'lucide-react';
+import { Download, FileText, Star, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import {
   Dialog,
@@ -19,6 +19,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogFooter,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { VideoPlayer } from '@/components/VideoPlayer';
 
@@ -117,6 +119,14 @@ export default function LearnPage() {
                         <DialogTitle>{module.title}</DialogTitle>
                       </DialogHeader>
                       {module.content}
+                      <DialogFooter className="pt-4">
+                        <DialogClose asChild>
+                          <Button variant="outline">
+                            <ArrowLeft className="mr-2 h-4 w-4" />
+                            Voltar
+                          </Button>
+                        </DialogClose>
+                      </DialogFooter>
                     </DialogContent>
                   </Dialog>
                 </div>
