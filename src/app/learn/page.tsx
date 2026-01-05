@@ -142,9 +142,6 @@ export default function LearnPage() {
           {modules.map((module) => (
             <CarouselItem key={module.id}>
               <div className="p-1">
-                <h2 className="mb-4 text-center text-xl font-semibold">
-                  {module.title}
-                </h2>
                 <Dialog>
                   <DialogTrigger asChild>
                     <Card className="cursor-pointer bg-card transition-transform hover:scale-105">
