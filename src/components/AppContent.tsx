@@ -23,6 +23,22 @@ export function AppContent({ children }: { children: React.ReactNode }) {
     }
   }, [isAuthenticated, isAuthPage, router]);
 
+  useEffect(() => {
+    const removeFloating = () => {
+      document
+        .querySelectorAll(
+          '[style*="position: fixed"][style*="bottom: 1rem"][style*="right: 1rem"][style*="z-index: 2147483647"]'
+        )
+        .forEach((el) => el.remove());
+    };
+
+    removeFloating();
+
+    const observer = new MutationObserver(removeFloating);
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
+  }, []);
 
   if (isAuthPage) {
     return <>{children}</>;
@@ -32,8 +48,8 @@ export function AppContent({ children }: { children: React.ReactNode }) {
      return (
       <div className="relative flex min-h-screen w-full bg-background">
         <SideNav />
-        <main className="flex-1 md:pl-64">
-          <div className="container mx-auto flex min-h-screen flex-col items-center justify-center pb-20 md:pb-0">
+        <main className="flex-1 pb-20 md:pb-0 md:pl-64">
+          <div className="container mx-auto flex min-h-screen flex-col items-center justify-center">
             {children}
           </div>
         </main>
