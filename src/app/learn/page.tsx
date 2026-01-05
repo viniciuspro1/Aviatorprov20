@@ -75,7 +75,7 @@ const modules = [
   },
   {
     id: 2,
-    title: 'lista de fornecedores',
+    title: 'Lista de fornecedores',
     imageUrl: 'https://i.imgur.com/ru7kuB2.jpeg',
     content: (
       <div className="flex flex-col items-center justify-center p-4 text-center">
@@ -92,7 +92,7 @@ const modules = [
   },
   {
     id: 3,
-    title: 'criação de conta visa',
+    title: 'Criação de conta visa',
     imageUrl: 'https://i.imgur.com/WMK5bfF.jpeg',
     content: (
         <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
@@ -107,7 +107,7 @@ const modules = [
   },
   {
     id: 4,
-    title: 'SUPORTE NO WHATSAPP',
+    title: 'Suporte no Whatsapp',
     imageUrl: 'https://i.imgur.com/RvoMpEI.jpeg',
     content: (
       <div className="flex flex-col items-center justify-center p-4 text-center">
