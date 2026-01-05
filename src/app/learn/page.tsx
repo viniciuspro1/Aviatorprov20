@@ -8,9 +8,8 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { Card, CardContent } from '@/components/ui/card';
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Download, FileText, ArrowLeft } from 'lucide-react';
+import { Download, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import {
   Dialog,
@@ -134,7 +133,7 @@ export default function LearnPage() {
     <div className="flex w-full flex-col items-center justify-center py-12">
       <header className="mb-8 text-center">
         <h1 className="text-3xl font-bold text-primary" style={{ color: 'hsl(var(--primary))', fontSize: '1.75rem' }}>
-          aprenda a importar a partir dos fornecedores de forma segura em kwanza
+          Aprenda a importar a partir dos fornecedores de forma segura em kwanza
         </h1>
       </header>
       <Carousel className="w-full max-w-xs sm:max-w-sm md:max-w-md">
