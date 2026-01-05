@@ -5,9 +5,13 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { navItems } from "./BottomNav";
 import { Logo } from "./Logo";
+import { useAuth } from "@/context/AuthContext";
+import { Button } from "./ui/button";
+import { LogOut } from "lucide-react";
 
 export function SideNav() {
   const pathname = usePathname();
+  const { logout } = useAuth();
 
   return (
     <div className="hidden md:block fixed left-0 top-0 h-full w-64 border-r border-card bg-background/80 backdrop-blur-lg">
@@ -38,6 +42,12 @@ export function SideNav() {
             ))}
           </ul>
         </nav>
+        <div className="p-4 border-t border-card">
+          <Button variant="outline" className="w-full" onClick={logout}>
+            <LogOut className="mr-2 h-4 w-4" />
+            Sair
+          </Button>
+        </div>
       </div>
     </div>
   );
