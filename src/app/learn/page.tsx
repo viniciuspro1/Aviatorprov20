@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -89,7 +88,7 @@ export default function LearnPage() {
     {
       id: 4,
       title: 'Módulo 4',
-      imageUrl: 'https://i.imgur.com/RTnhw0x.jpeg',
+      imageUrl: 'https://i.imgur.com/rbQGMi8.jpeg',
       content: (
         <div className="flex flex-col items-center justify-center p-4 text-center">
           <p className="mb-4 text-foreground">
