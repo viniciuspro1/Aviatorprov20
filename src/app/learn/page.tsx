@@ -130,11 +130,8 @@ export default function LearnPage() {
     <div className="flex w-full flex-col items-center justify-center px-4 py-8">
       <header className="mb-8 text-center">
         <h1 className="text-3xl font-bold text-foreground">
-          Aprenda a Usar o ROBO
+          Aprenda a importar a partir dos fornecedores de forma segura em kwanza
         </h1>
-        <p className="text-muted-foreground">
-          Navegue pelos módulos para dominar a ferramenta.
-        </p>
       </header>
 
       <div className="flex w-full justify-center">
