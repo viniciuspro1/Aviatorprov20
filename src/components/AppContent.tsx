@@ -46,10 +46,10 @@ export function AppContent({ children }: { children: React.ReactNode }) {
 
   if (isAuthenticated) {
      return (
-      <div className="relative flex min-h-screen w-full bg-background">
+      <div className="relative flex min-h-screen w-full bg-transparent">
         <SideNav />
         <main className="flex-1 pb-20 md:pb-0 md:pl-64">
-          <div className="container mx-auto flex min-h-screen flex-col items-center justify-center">
+          <div className="container mx-auto flex min-h-screen flex-col items-center justify-start md:justify-center">
             {children}
           </div>
         </main>
