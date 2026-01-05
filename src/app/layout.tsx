@@ -3,9 +3,8 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
-import { BottomNav } from '@/components/BottomNav';
-import type { ReactNode } from 'react';
-import { SideNav } from '@/components/SideNav';
+import { AuthProvider } from '@/context/AuthContext';
+import { AppContent } from '@/components/AppContent';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -22,11 +21,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={cn('font-body antialiased', inter.variable)}>
-        <div className="relative flex min-h-screen w-full">
-          <SideNav />
-          <main className="flex-1 pb-20 md:pb-0 md:pl-64">{children}</main>
-          <BottomNav />
-        </div>
+        <AuthProvider>
+          <AppContent>{children}</AppContent>
+        </AuthProvider>
         <Toaster />
       </body>
     </html>
