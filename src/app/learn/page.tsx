@@ -105,7 +105,7 @@ export default function LearnPage() {
     {
       id: 4,
       title: 'SUPORTE NO WHATSAPP',
-      imageUrl: 'https://imgur.com/rbQGMi8.jpeg',
+      imageUrl: 'https://i.imgur.com/RvoMpEI.jpeg',
       content: (
         <div className="flex flex-col items-center justify-center p-4 text-center">
           <p className="mb-4 text-foreground">
