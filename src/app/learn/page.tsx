@@ -50,11 +50,11 @@ const vimeoVideoList = [
 ];
 
 const youtubeVideoList = [
-    { id: 'mwJicYSRPLc', title: 'Vídeo 1' },
-    { id: 'enEYe79mXSY', title: 'Vídeo 2' },
-    { id: 'RhOfJ8MXDPs', title: 'Vídeo 3' },
-    { id: 'Vq65reGB7g0', title: 'Vídeo 4' },
-]
+  { id: 'mwJicYSRPLc', title: 'Vídeo 1' },
+  { id: 'enEYe79mXSY', title: 'Vídeo 2' },
+  { id: 'RhOfJ8MXDPs', title: 'Vídeo 3' },
+  { id: 'Vq65reGB7g0', title: 'Vídeo 4' },
+];
 
 const modules = [
   {
@@ -71,6 +71,7 @@ const modules = [
         ))}
       </div>
     ),
+    dialogClassName: "sm:max-w-xl",
   },
   {
     id: 2,
@@ -82,7 +83,11 @@ const modules = [
           Clique no botão abaixo para baixar a lista de fornecedores.
         </p>
         <Button asChild>
-          <a href="https://drive.google.com/file/d/1q_ohknkq9VQ4SbZrOoa3w5va9E36xFza/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://drive.google.com/file/d/1q_ohknkq9VQ4SbZrOoa3w5va9E36xFza/view?usp=drivesdk"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Download className="mr-2 h-4 w-4" /> Baixar
           </a>
         </Button>
@@ -94,7 +99,7 @@ const modules = [
     title: 'Criação de conta visa',
     imageUrl: 'https://i.imgur.com/WMK5bfF.jpeg',
     content: (
-        <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
+      <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
         {youtubeVideoList.map((video, index) => (
           <div key={index}>
             <h3 className="text-lg font-semibold mb-2">{video.title}</h3>
@@ -103,6 +108,7 @@ const modules = [
         ))}
       </div>
     ),
+    dialogClassName: "sm:max-w-xl",
   },
   {
     id: 4,
@@ -110,9 +116,7 @@ const modules = [
     imageUrl: 'https://i.imgur.com/RvoMpEI.jpeg',
     content: (
       <div className="flex flex-col items-center justify-center p-4 text-center">
-        <p className="mb-4 text-foreground">
-          disponível 24h ao dia
-        </p>
+        <p className="mb-4 text-foreground">disponível 24h ao dia</p>
         <Button asChild>
           <a
             href="https://api.whatsapp.com/send/?phone=244949594867&text&type=phone_number&app_absent=0&wame_ctl=1"
@@ -132,7 +136,10 @@ export default function LearnPage() {
   return (
     <div className="flex w-full flex-col items-center justify-center py-12">
       <header className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-primary" style={{ color: 'hsl(var(--primary))', fontSize: '1.75rem' }}>
+        <h1
+          className="text-3xl font-bold text-primary"
+          style={{ color: 'hsl(var(--primary))', fontSize: '1.75rem' }}
+        >
           Aprenda a importar a partir dos fornecedores de forma segura em kwanza
         </h1>
       </header>
@@ -155,7 +162,7 @@ export default function LearnPage() {
                       </CardContent>
                     </Card>
                   </DialogTrigger>
-                  <DialogContent>
+                  <DialogContent className={module.dialogClassName}>
                     <DialogHeader>
                       <DialogTitle>{module.title}</DialogTitle>
                     </DialogHeader>
