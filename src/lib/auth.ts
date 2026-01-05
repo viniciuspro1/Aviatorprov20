@@ -1,4 +1,3 @@
-
 // This is a mock authentication system.
 // In a real application, this would be replaced with a proper authentication service.
 
@@ -6,6 +5,7 @@ export interface User {
   name: string;
   email: string;
   password?: string;
+  isAdmin?: boolean;
 }
 
 export interface Credentials {
@@ -39,7 +39,7 @@ const setStoredUsers = (users: User[]) => {
 // Initialize with a default admin user if no users exist
 if (typeof window !== "undefined" && !localStorage.getItem(USERS_STORAGE_KEY)) {
   const defaultUsers: User[] = [
-    { name: "Admin", email: ADMIN_EMAIL, password: "password" },
+    { name: "Admin", email: ADMIN_EMAIL, password: "password", isAdmin: true },
   ];
   setStoredUsers(defaultUsers);
 }
@@ -54,7 +54,8 @@ export const addUser = (user: User): boolean => {
   if (existingUser) {
     return false; // User already exists
   }
-  const updatedUsers = [...users, user];
+  const newUser = { ...user, isAdmin: user.email === ADMIN_EMAIL };
+  const updatedUsers = [...users, newUser];
   setStoredUsers(updatedUsers);
   return true;
 };
