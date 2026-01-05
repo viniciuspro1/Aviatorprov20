@@ -54,7 +54,7 @@ export function LoginForm() {
       if (isUserAdmin) {
         router.push("/admin");
       } else {
-        router.push("/dashboard");
+        router.push("/learn");
       }
     } else {
       toast({

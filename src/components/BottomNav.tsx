@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, Download, FileText, UserCog } from "lucide-react";
+import { BookOpen, Download, FileText, UserCog } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 
 const navItems = [
-  { href: "/dashboard", icon: Home, label: "Principal" },
   { href: "/learn", icon: BookOpen, label: "Aprenda" },
   { href: "/download", icon: Download, label: "Baixar App" },
   { href: "/pdf", icon: FileText, label: "PDF" },
@@ -20,10 +19,11 @@ export function BottomNav() {
   const { isAdmin } = useAuth();
   
   const allNavItems = isAdmin ? [...navItems, adminItem] : navItems;
+  const numItems = allNavItems.length;
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-card bg-background/80 backdrop-blur-lg md:hidden">
-      <div className="grid h-16 grid-cols-4">
+      <div className={`grid h-16 grid-cols-${numItems}`}>
         {navItems.map((item) => (
           <Link
             key={item.href}

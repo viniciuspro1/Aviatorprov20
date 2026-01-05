@@ -7,7 +7,7 @@ export default function AppRootPage() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace("/dashboard");
+    router.replace("/learn");
   }, [router]);
 
   return null;
