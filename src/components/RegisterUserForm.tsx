@@ -60,7 +60,6 @@ export function RegisterUserForm() {
         description: "Usuário registrado com sucesso.",
       });
       form.reset();
-      router.push("/admin");
     } else {
       toast({
         variant: "destructive",
@@ -121,9 +120,6 @@ export function RegisterUserForm() {
               )}
             />
             <div className="flex justify-end gap-2">
-                 <Button type="button" variant="outline" onClick={() => router.back()}>
-                Cancelar
-              </Button>
             <Button type="submit" disabled={isLoading}>
               {isLoading ? <Loader2 className="animate-spin" /> : "Registrar Usuário"}
             </Button>

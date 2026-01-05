@@ -2,6 +2,7 @@
 
 import { useContext } from "react";
 import { AuthContext } from "@/contexts/AuthContext";
+import * as React from "react";
 
 export const useAuth = () => {
   const context = useContext(AuthContext);

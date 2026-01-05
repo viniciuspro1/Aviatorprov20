@@ -1,6 +1,6 @@
 "use client";
 
-import { AdminPanel } from "@/components/AdminPanel";
+import { RegisterUserForm } from "@/components/RegisterUserForm";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ShieldAlert } from "lucide-react";
@@ -29,11 +29,11 @@ export default function AdminPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <header className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-foreground">Painel do Administrador</h1>
-        <p className="text-muted-foreground">Gerencie os usuários do sistema.</p>
-      </header>
-      <AdminPanel />
+      <div className="flex justify-center">
+        <div className="w-full max-w-2xl">
+            <RegisterUserForm />
+        </div>
+      </div>
     </div>
   );
 }

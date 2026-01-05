@@ -30,7 +30,7 @@ const formSchema = z.object({
 
 export function LoginForm() {
   const router = useRouter();
-  const { login, user, isAdmin } = useAuth();
+  const { login, isAdmin } = useAuth();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -48,7 +48,14 @@ export function LoginForm() {
     setIsLoading(false);
 
     if (success) {
-      router.push("/dashboard");
+      // After login, check if the user is an admin to redirect.
+      // We need to get the isAdmin flag from the context after login completes.
+      const { isAdmin: isUserAdmin } = useAuth.getState();
+      if (isUserAdmin) {
+        router.push("/admin");
+      } else {
+        router.push("/dashboard");
+      }
     } else {
       toast({
         variant: "destructive",
