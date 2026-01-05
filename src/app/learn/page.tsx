@@ -11,7 +11,7 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Download, FileText } from 'lucide-react';
+import { Download, FileText, Star } from 'lucide-react';
 import Image from 'next/image';
 import {
   Dialog,
@@ -61,6 +61,18 @@ export default function LearnPage() {
               <FileText className="mr-2 h-4 w-4" /> Ver Ebook
             </Link>
           </Button>
+        </div>
+      ),
+    },
+    {
+      id: 4,
+      title: 'Módulo 4',
+      imageUrl: 'https://i.imgur.com/RTnhw0x.jpeg',
+      content: (
+        <div className="flex flex-col items-center justify-center p-4 text-center">
+          <p className="mb-4 text-muted-foreground">
+            Conteúdo do Módulo 4.
+          </p>
         </div>
       ),
     },
