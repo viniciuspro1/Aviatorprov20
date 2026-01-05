@@ -10,10 +10,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Download, FileText } from "lucide-react";
+import Image from "next/image";
 
 export default function LearnPage() {
   const modules = [
-    { id: 1, title: "Módulo 1: Introdução", component: <VideoPlayer videoId="1151651434" /> },
+    { id: 1, title: "Módulo 1: Introdução", component: (
+        <Image
+            src="https://i.imgur.com/3Y3jbsR.jpeg"
+            alt="Introdução ao Aviator Pro"
+            width={350}
+            height={622}
+            className="object-cover w-full h-full"
+        />
+      )
+    },
     { id: 2, title: "BAIXAR O ROBO", component: (
         <div className="flex flex-col items-center justify-center h-full p-4 text-center">
           <p className="mb-4 text-muted-foreground">Clique no botão abaixo para baixar o aplicativo.</p>
@@ -53,7 +63,7 @@ export default function LearnPage() {
                 <div className="p-1">
                   <h2 className="text-xl font-semibold text-center mb-4">{module.title}</h2>
                   <Card className="bg-card">
-                    <CardContent className="flex aspect-[9/16] items-center justify-center p-0">
+                    <CardContent className="flex aspect-[9/16] items-center justify-center p-0 overflow-hidden">
                       {module.component}
                     </CardContent>
                   </Card>
