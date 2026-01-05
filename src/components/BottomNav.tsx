@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Download, FileText, UserCog } from "lucide-react";
+import { BookOpen, Download, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/hooks/useAuth";
 
 const navItems = [
   { href: "/learn", icon: BookOpen, label: "Aprenda" },
@@ -12,14 +11,9 @@ const navItems = [
   { href: "/pdf", icon: FileText, label: "PDF" },
 ];
 
-const adminItem = { href: "/admin", icon: UserCog, label: "Admin" };
-
 export function BottomNav() {
   const pathname = usePathname();
-  const { isAdmin } = useAuth();
-  
-  const allNavItems = isAdmin ? [...navItems, adminItem] : navItems;
-  const numItems = allNavItems.length;
+  const numItems = navItems.length;
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-card bg-background/80 backdrop-blur-lg md:hidden">
@@ -39,21 +33,6 @@ export function BottomNav() {
             <span>{item.label}</span>
           </Link>
         ))}
-        {isAdmin && (
-           <Link
-             key={adminItem.href}
-             href={adminItem.href}
-             className={cn(
-               "flex flex-col items-center justify-center gap-1 text-xs transition-colors md:hidden",
-               pathname === adminItem.href
-                 ? "text-primary"
-                 : "text-muted-foreground hover:text-foreground"
-             )}
-           >
-             <adminItem.icon className="h-5 w-5" />
-             <span>{adminItem.label}</span>
-           </Link>
-        )}
       </div>
     </nav>
   );
