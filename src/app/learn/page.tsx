@@ -56,7 +56,7 @@ export default function LearnPage() {
     {
       id: 1,
       title: 'Módulo 1: Introdução',
-      imageUrl: 'https://i.imgur.com/LXp3ktd.jpeg',
+      imageUrl: 'https://imgur.com/yKdC9Hj.jpeg',
       content: (
         <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
           {videoList.map((video, index) => (
