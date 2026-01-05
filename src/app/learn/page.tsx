@@ -21,15 +21,7 @@ import {
   DialogFooter,
   DialogClose,
 } from '@/components/ui/dialog';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import { VideoPlayer } from '@/components/VideoPlayer';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { useState } from 'react';
 
 function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -133,38 +125,14 @@ const modules = [
 ];
 
 export default function LearnPage() {
-  const isMobile = useIsMobile();
-  const [openDialog, setOpenDialog] = useState<number | null>(null);
-  
-  const renderModules = () => {
-    if (isMobile) {
-      return (
-         <Accordion type="single" collapsible className="w-full max-w-sm">
-          {modules.map((module) => (
-            <AccordionItem value={`item-${module.id}`} key={module.id}>
-              <AccordionTrigger>
-                 <div className="flex items-center gap-4">
-                  <Image
-                    src={module.imageUrl}
-                    alt={module.title}
-                    width={60}
-                    height={106}
-                    className="h-[106px] w-[60px] rounded-md object-cover"
-                  />
-                  <span className="text-left font-semibold">{module.title}</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent>
-                <div className="p-2">{module.content}</div>
-                </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      );
-    }
-    
-    return (
-       <Carousel className="w-full max-w-xs sm:max-w-sm md:max-w-md">
+  return (
+    <div className="flex w-full flex-col items-center justify-center py-12">
+      <header className="mb-8 text-center">
+        <h1 className="text-3xl font-bold text-primary" style={{ color: 'hsl(var(--primary))', fontSize: '1.75rem' }}>
+          Aprenda a importar a partir dos fornecedores de forma segura em kwanza
+        </h1>
+      </header>
+      <Carousel className="w-full max-w-xs sm:max-w-sm md:max-w-md">
         <CarouselContent>
           {modules.map((module) => (
             <CarouselItem key={module.id}>
@@ -172,7 +140,7 @@ export default function LearnPage() {
                 <h2 className="mb-4 text-center text-xl font-semibold">
                   {module.title}
                 </h2>
-                 <Dialog open={openDialog === module.id} onOpenChange={(isOpen) => setOpenDialog(isOpen ? module.id : null)}>
+                <Dialog>
                   <DialogTrigger asChild>
                     <Card className="cursor-pointer bg-card transition-transform hover:scale-105">
                       <CardContent className="flex aspect-[9/16] items-center justify-center overflow-hidden p-0">
@@ -208,19 +176,6 @@ export default function LearnPage() {
         <CarouselPrevious className="text-foreground" />
         <CarouselNext className="text-foreground" />
       </Carousel>
-    );
-  };
-  
-  return (
-    <div className="flex w-full flex-col items-center justify-center px-4 py-8">
-      <header className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-primary" style={{ color: 'hsl(var(--primary))', fontSize: '1.75rem' }}>
-          Aprenda a importar a partir dos fornecedores de forma segura em kwanza
-        </h1>
-      </header>
-       <div className="flex w-full justify-center">
-         {renderModules()}
-       </div>
     </div>
   );
 }

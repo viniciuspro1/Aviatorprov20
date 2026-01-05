@@ -65,10 +65,4 @@ body {
   body {
     @apply bg-background text-foreground;
   }
-
-  .dark {
-    background: radial-gradient(ellipse at top, hsl(240, 10%, 15%), hsl(var(--background))),
-                radial-gradient(ellipse at bottom, hsl(142, 76%, 20%), hsl(var(--background)));
-    background-blend-mode: screen;
-  }
 }
