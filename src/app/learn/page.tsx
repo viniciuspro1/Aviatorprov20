@@ -9,7 +9,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import { Download, FileText } from "lucide-react";
 
 export default function LearnPage() {
   const modules = [
@@ -25,7 +25,17 @@ export default function LearnPage() {
         </div>
       ) 
     },
-    { id: 3, title: "Módulo 3: Análise (Em Breve)", component: <div className="flex items-center justify-center h-full text-muted-foreground">Conteúdo indisponível</div> },
+    { id: 3, title: "Baixar Ebook", component: (
+        <div className="flex flex-col items-center justify-center h-full p-4 text-center">
+          <p className="mb-4 text-muted-foreground">Clique no botão abaixo para acessar o ebook.</p>
+          <Button asChild>
+            <Link href="/pdf">
+              <FileText className="mr-2 h-4 w-4" /> Ver Ebook
+            </Link>
+          </Button>
+        </div>
+      )
+    },
   ];
 
   return (
