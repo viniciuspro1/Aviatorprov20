@@ -56,7 +56,7 @@ export default function LearnPage() {
     {
       id: 1,
       title: 'Módulo 1: Introdução',
-      imageUrl: 'https://imgur.com/yKdC9Hj.jpeg',
+      imageUrl: 'https://i.imgur.com/yKdC9Hj.jpeg',
       content: (
         <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
           {videoList.map((video, index) => (
@@ -109,7 +109,7 @@ export default function LearnPage() {
       content: (
         <div className="flex flex-col items-center justify-center p-4 text-center">
           <p className="mb-4 text-foreground">
-            Robô do bac bo do favorito disponível a bom preço.
+            disponível 24h ao dia
           </p>
           <Button asChild>
             <a
@@ -129,7 +129,7 @@ export default function LearnPage() {
   return (
     <div className="flex w-full flex-col items-center justify-center px-4 py-8">
       <header className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-primary" style={{ color: 'green', fontSize: '1.75rem' }}>
+        <h1 className="text-3xl font-bold text-primary" style={{ color: 'hsl(var(--primary))', fontSize: '1.75rem' }}>
           Aprenda a importar a partir dos fornecedores de forma segura em kwanza
         </h1>
       </header>
