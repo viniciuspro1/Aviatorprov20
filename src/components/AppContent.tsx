@@ -1,20 +1,33 @@
 'use client';
 
 import { useAuth } from '@/context/AuthContext';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { SideNav } from './SideNav';
 import { BottomNav } from './BottomNav';
+import { useEffect } from 'react';
 
 export function AppContent({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
   const pathname = usePathname();
+  const router = useRouter();
 
   const isAuthPage = pathname === '/login';
+
+  useEffect(() => {
+    if (isAuthenticated === undefined) {
+      return; 
+    }
+
+    if (!isAuthenticated && !isAuthPage) {
+      router.replace('/login');
+    }
+  }, [isAuthenticated, isAuthPage, router]);
+
 
   if (isAuthPage) {
     return <>{children}</>;
   }
-  
+
   if (isAuthenticated) {
      return (
       <div className="relative flex min-h-screen w-full">
@@ -25,9 +38,6 @@ export function AppContent({ children }: { children: React.ReactNode }) {
     );
   }
 
-  // Se a autenticação ainda está sendo verificada (undefined), 
-  // ou se o usuário não está autenticado (false) e não está na página de login,
-  // mostramos uma mensagem de carregamento. O redirecionamento será tratado pelo AppRootPage.
   return (
      <div className="flex h-screen items-center justify-center">
       <p>Carregando...</p>

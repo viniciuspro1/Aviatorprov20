@@ -3,6 +3,8 @@
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import LoginPage from "./login/page";
+import LearnPage from "./learn/page";
 
 export default function AppRootPage() {
   const { isAuthenticated } = useAuth();
@@ -18,9 +20,13 @@ export default function AppRootPage() {
     }
   }, [isAuthenticated, router]);
 
-  return (
-    <div className="flex h-screen items-center justify-center">
-      <p>Carregando...</p>
-    </div>
-  );
+  if (isAuthenticated === undefined) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <p>Carregando...</p>
+      </div>
+    );
+  }
+
+  return isAuthenticated ? <LearnPage /> : <LoginPage />;
 }
