@@ -10,7 +10,7 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Download, FileText, Star, ArrowLeft, MessageCircle } from 'lucide-react';
+import { Download, FileText, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import {
   Dialog,
@@ -110,7 +110,7 @@ export default function LearnPage() {
   ];
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="flex w-full flex-col items-center justify-center px-4 py-8">
       <header className="mb-8 text-center">
         <h1 className="text-3xl font-bold text-foreground">
           Aprenda a Usar o ROBO
@@ -120,7 +120,7 @@ export default function LearnPage() {
         </p>
       </header>
 
-      <div className="flex justify-center">
+      <div className="flex w-full justify-center">
         <Carousel className="w-full max-w-xs sm:max-w-sm md:max-w-md">
           <CarouselContent>
             {modules.map((module) => (

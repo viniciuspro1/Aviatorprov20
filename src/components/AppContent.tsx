@@ -15,7 +15,7 @@ export function AppContent({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isAuthenticated === undefined) {
-      return; 
+      return;
     }
 
     if (!isAuthenticated && !isAuthPage) {
@@ -30,9 +30,13 @@ export function AppContent({ children }: { children: React.ReactNode }) {
 
   if (isAuthenticated) {
      return (
-      <div className="relative flex min-h-screen w-full">
+      <div className="relative flex min-h-screen w-full bg-background">
         <SideNav />
-        <main className="flex-1 pb-20 md:pb-0 md:pl-64">{children}</main>
+        <main className="flex-1 md:pl-64">
+          <div className="container mx-auto flex min-h-screen flex-col items-center justify-center pb-20 md:pb-0">
+            {children}
+          </div>
+        </main>
         <BottomNav />
       </div>
     );
