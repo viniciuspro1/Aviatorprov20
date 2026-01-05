@@ -20,6 +20,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { VideoPlayer } from '@/components/VideoPlayer';
 
 export default function LearnPage() {
   const modules = [
@@ -27,14 +28,7 @@ export default function LearnPage() {
       id: 1,
       title: 'Módulo 1: Introdução',
       imageUrl: 'https://i.imgur.com/LXp3ktd.jpeg',
-      content: (
-        <div className="flex flex-col items-center justify-center p-4 text-center">
-          <p className="text-muted-foreground">
-            Bem-vindo ao guia de introdução. Continue navegando para aprender a
-            usar o robô.
-          </p>
-        </div>
-      ),
+      content: <VideoPlayer videoId="1151651434" />,
     },
     {
       id: 2,
