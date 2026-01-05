@@ -14,10 +14,6 @@ export function AppContent({ children }: { children: React.ReactNode }) {
   if (isAuthPage) {
     return <>{children}</>;
   }
-
-  if (isAuthenticated === false) {
-    return null; // Or a loading spinner
-  }
   
   if (isAuthenticated) {
      return (
@@ -29,6 +25,9 @@ export function AppContent({ children }: { children: React.ReactNode }) {
     );
   }
 
+  // Se a autenticação ainda está sendo verificada (undefined), 
+  // ou se o usuário não está autenticado (false) e não está na página de login,
+  // mostramos uma mensagem de carregamento. O redirecionamento será tratado pelo AppRootPage.
   return (
      <div className="flex h-screen items-center justify-center">
       <p>Carregando...</p>
